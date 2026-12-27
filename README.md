@@ -21,11 +21,11 @@ Keep your Mac awake during a long build, upload or remote session. Use the menu 
 - The main switch and shortcut keep your Mac and display awake together for the entire regular session. Ending the session restores normal idle sleep.
 - **Settings → Shortcut** records two or more modifiers plus a letter, digit or symbol. Escape cancels. The clear button releases the shortcut. A brief banner shows “Moda is on” or “Moda is off.” Fresh installs start with the shortcut off. Upgrades preserve Command + backtick if already configured, replacing Mac window switching.
 - Moda checks enabled macOS shortcuts, common menu commands and registered global keys. If registration fails, your previous shortcut stays in place. Individual apps can still define their own shortcuts. The standalone app handles keys while running. Launch after Quit requires the separate optional listener.
-- Regular sessions run until you stop them or Smart Sleep ends them, including on battery. **Stay awake with lid closed** turns on with each session. Choosing Sleep still puts the Mac to sleep.
+- Regular sessions run until you stop them or Smart Sleep ends them, including on battery. Your Mac also stays awake with the lid closed for the whole session. Choosing Sleep still puts the Mac to sleep.
 
 ## Headless
 
-Open **Headless** to keep the Mac working while macOS lets the display sleep on schedule. Switching modes keeps the current session running. **Stay awake with lid closed** turns on with it, so you can shut the lid without an external display. Headless runs until you stop it or Smart Sleep ends the session. Sharing stays off until you start it. Screen locking stays unchanged.
+Open **Headless** to keep the Mac working while macOS lets the display sleep on schedule. Switching modes keeps the current session running. You can shut the lid without an external display. Headless runs until you stop it or Smart Sleep ends the session. Sharing stays off until you start it. Screen locking stays unchanged.
 
 ### Open Moda on your phone
 
@@ -73,25 +73,27 @@ Use a current [Claude Code CLI](https://code.claude.com/docs/en/headless) instal
 
 ## Closed lid
 
-**Without a monitor** — Start a regular or Headless session. **Stay awake with lid closed** turns on with it. No administrator permission is required. Wait for the switch to turn on before closing the lid. If macOS declines the request, the switch stays off and Moda displays a message. Your Mac can still lock or sleep for other reasons.
+**Without a monitor** — Turn on Moda in any mode, including Overnight. Closed-lid wake is always part of the session, with no separate switch and no administrator permission. If macOS declines the request, Moda displays a message in the menu. Your Mac can still lock or sleep for other reasons.
 
-Regular mode prevents idle display timeout while the lid is shut. Headless allows the screen to sleep. With the closed-lid option on, Moda manages the built-in brightness when available. It saves the built-in screen’s brightness when you close the lid and dims it to minimum after three seconds. Open it sooner and brightness stays unchanged. When you reopen the lid, Moda immediately requests the saved level, aiming to restore it within one second. Ending the lid session also restores brightness.
+Regular mode prevents idle display timeout while the lid is shut. Headless and Overnight allow the screen to sleep. Moda manages the built-in brightness when available. It saves the built-in screen’s brightness when you close the lid and dims it to minimum after three seconds. Open it sooner and brightness stays unchanged. When you reopen the lid, Moda immediately requests the saved level, aiming to restore it within one second. Ending the session also restores brightness.
 
 Brightness control depends on macOS making the built-in screen available through DisplayServices. Moda skips dimming if it can’t read the level or control that screen. It never changes an external monitor’s brightness. macOS still controls the physical screen and locking. Keeping the display awake can use more battery.
 
-The switch turns on with each session, except Overnight. Switching it off lasts until you stop Moda. Moda uses a temporary IOKit lid request and preserves your system power settings. A copy of Moda runs under your account only during the lid session so it can release the request if the menu process exits. No service is installed. Stop the session, turn the switch off or quit to release it. Connecting an active external monitor, switching to Overnight, a low battery warning or serious or critical heat also ends it.
+Moda uses a temporary IOKit lid request and preserves your system power settings. A copy of Moda runs under your account only during the lid session so it can release the request if the menu process exits. No service is installed. Stop the session or quit to release it. A low battery warning or serious or critical heat pauses it. Moda asks again when that clears, and the menu shows why it is paused.
+
+**Lid report** — When you open the lid during a session, Moda shows whether your Mac stayed awake or slept, and for how long. The message waits until you unlock. The menu keeps the last result until you start a new session or close the lid again. Closures under five seconds are ignored. Nothing is saved to disk.
 
 Test on your Mac before relying on a closed-lid session. Acceptance by macOS does not guarantee that work continues through every lid closure or power change. Keep your Mac on a ventilated surface. Turn Moda off before putting it in a bag. If Moda reports it could not restore lid sleep, restart your Mac before packing it.
 
 **Updating from 1.3.0** — End the previous session and quit that copy so it can restore system sleep. If a different utility already disabled system sleep, Moda leaves that setting alone.
 
-**With a monitor** — Leave the override off. Connect power, an external display, a keyboard and a mouse or trackpad. macOS handles the switch to the external display. Moda keeps the active display from timing out throughout a regular session. See [Apple’s external display guidance](https://support.apple.com/en-us/102501).
+**With a monitor** — Closed-lid wake stays on with external displays connected. macOS handles the switch to the external display. Moda keeps the active display from timing out throughout a regular session. See [Apple’s external display guidance](https://support.apple.com/en-us/102501).
 
 ## Overnight
 
-Connect a power adapter, choose **Overnight**, pick 4, 6, 8, 10 or 12 hours and start. Switching from a regular or Headless session replaces it. Finish or cancel any Moda task and close live shared tabs first. The display can sleep and the capsule stays still. Moda ends the session at the deadline, when external power is lost, or if macOS reports serious or critical heat. You can also end it at any time with the main switch or shortcut.
+Connect a power adapter, choose **Overnight**, pick 1, 4, 6, 8, 10 or 12 hours and start. Switching from a regular or Headless session replaces it. Finish or cancel any Moda task and close live shared tabs first. The display can sleep and the capsule stays still. Moda ends the session at the deadline, when external power is lost, or if macOS reports serious or critical heat. You can also end it at any time with the main switch or shortcut.
 
-Keeping the Mac working still uses energy. During Overnight, macOS controls charging, lid behavior and display sleep.
+Keeping the Mac working still uses energy. You can close the lid during Overnight. macOS controls charging and display sleep.
 
 ## Network recovery
 
